@@ -19,6 +19,7 @@
     --accent: #8fb8e8;
     --excel: #9be3b0;
     --pdf: #f4b8b8;
+    --error: #ff4b4b;
 
   }
   * { box-sizing: border-box; }
@@ -118,6 +119,12 @@
   @media (max-width: 520px) {
     .site h1 { font-size: 1.35rem; }
     iframe { height: 520px; }  }
+
+  .notes { margin: 0; padding-left: 1.2rem; }
+  .notes li { margin-bottom: 8px; }
+  .notes li::marker { color: var(--accent); }
+  .notes li.error::marker,.notes li.error { color: var(--error); font-weight: 650; }
+
 </style>
 </head>
 <body>
@@ -127,6 +134,15 @@
 </header>
 
 <main>
+
+  <details open>
+    <summary>Notes</summary>
+    <div class="body">
+      <ul class="notes">
+        <li class="error">Need to figure out Peakcock and Paramount+ to finalize!</li>
+      </ul>
+    </div>
+  </details>
 
   <details open>
     <summary>Documents</summary>
