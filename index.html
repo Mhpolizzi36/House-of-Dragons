@@ -1,17 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body {
-            background-color: black;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Cash Flow</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg-black: #000;
+    --bg-white: #fff;
+    --bg-dark-blue: #0b2a66;
+    --bg-dark-green: #0b5f48;
+
+    --text: #f4f1f2;
+    --muted: #cddbe2;
+    --rule: rgba(255, 255, 255, .2);
+    --accent: #8fb8e8;
+    --excel: #9be3b0;
+    --pdf: #f4b8b8;
+
+  }
+  * { box-sizing: border-box; }
+  .tag.excel { background: var(--excel); }
+  .tag.pdf { background: var(--pdf); }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg-dark-blue) linear-gradient(160deg, var(--bg-dark-blue) 0%, var(--bg-dark-green) 100%);
+    color: var(--text);
+    font: 400 1rem/1.6 Jost, Futura, "Century Gothic", "Trebuchet MS", sans-serif;
+  }
+
+  /* Sticky header */
+  .site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    min-height: 96px;
+    padding: 18px max(20px, calc((100% - 720px) / 2));
+    background: rgba(0, 0, 0, .4);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--accent);
+  }
+  .site h1 {
+    margin: 0;
+    font-weight: 750;
+    font-size: 1.7rem;
+    letter-spacing: .06em;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 20px 64px;
+  }
+
+  /* Collapsible sections */
+  details { border-bottom: 1px solid var(--rule); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    font-weight: 500;
+    font-size: 1.3rem;
+    letter-spacing: .04em;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 1.6rem; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .body { padding: 0 0 30px; }
+  .lead { margin: 0 0 18px; color: var(--muted); max-width: 60ch; }
+
+  /* Form */
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: 680px;
+    border: 0;
+    background: var(--bg-white);
+  }
+
+  /* PDF links */
+  .docs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .docs a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .tag {
+    flex: none;
+    padding: 3px 8px;
+    color: var(--bg-black);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    border-radius: 4px;
+    border: 2px solid var(--bg-dark-blue);
+  }
+  .name { display: block; font-weight: 500; font-size: 1.1rem; }
+  .desc { display: block; color: var(--muted); font-size: .95rem; }
+  .docs a:hover .name { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 520px) {
+    .site h1 { font-size: 1.35rem; }
+    iframe { height: 620px; }
+  }
+</style>
 </head>
 <body>
-<iframe width="640px" height="680px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAABkW95NUMkdWVFRIODQ0VjlFRDJJOTJYSk1ONVJSQy4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen> </iframe>
+
+<header class="site">
+  <h1>Cash Flow</h1>
+</header>
+
+<main>
+
+  <details open>
+    <summary>Documents</summary>
+    <div class="body">
+      <p class="lead">Tap a document to open the PDF.</p>
+      <ul class="docs">
+
+        <li>
+          <a href="pdfs/Cashflow Snapshot 2026.pdf" target="_blank" rel="noopener">
+            <span class="tag pdf">PDF</span>
+            <span>
+              <span class="name">Cash Flow 2026 Snapshot</span>
+              <!-- <span class="desc">Short description of this document</span> -->
+            </span>
+          </a>
+        </li>
+
+        <li>
+            <a href="https://1drv.ms/x/c/1253ffb43e4ffca6/IQA31otxkMbdQ5qBhDkYHkIsAcBD3GyONatDAF--QQo-650?e=7fAxab" download>
+                <span class="tag excel">Excel</span>
+                <span>
+                <span class="name">Cash Flow</span>
+                <!-- <span class="desc">Short description of this file</span> -->
+                </span>
+            </a>
+        </li>
+
+        <!-- <li>
+          <a href="pdfs/document-2.pdf" target="_blank" rel="noopener">
+            <span class="tag">PDF</span>
+            <span>
+              <span class="name">Document two</span>
+              <span class="desc">Short description of this document</span>
+            </span>
+          </a>
+        </li> -->
+
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Form</summary>
+    <div class="body">
+      <p class="lead">Fill in the form below, then press Submit.</p>
+      <iframe title="Form" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAABkW95NUMkdWVFRIODQ0VjlFRDJJOTJYSk1ONVJSQy4u&embed=true" loading="lazy" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
+    </div>
+  </details>
+
+</main>
+
 </body>
 </html>
